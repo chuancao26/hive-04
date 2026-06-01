@@ -1,0 +1,7 @@
+hadoop jar /usr/lib/hadoop-mapreduce/hadoop-streaming.jar \
+-D mapreduce.job.reduces=10 \
+-files mapper.py,reducer.py \
+-mapper mapper.py \
+-reducer reducer.py \
+-input /user/hadoop/indice_invertido/input/*/* \
+-output /user/hadoop/indice_invertido/output_python

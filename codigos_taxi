@@ -1,0 +1,15 @@
+# 1. Aseguramos que la carpeta exista
+hadoop fs -mkdir -p /user/hadoop/taxi_data/raw/
+
+# 2. Bucle para descargar y transferir a HDFS al vuelo
+for YEAR in {2019..2021}; do
+  for MONTH in 01 02 03 04 05 06 07 08 09 10 11 12; do
+    echo "Descargando e insertando en HDFS: yellow_tripdata_${YEAR}-${MONTH}.parquet..."
+    URL="https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_${YEAR}-${MONTH}.parquet"
+    
+    # wget descarga en silencio y pasa los datos por la tubería (|) hacia el comando put de hadoop
+    wget -qO- $URL | hadoop fs -put - /user/hadoop/taxi_data/raw/yellow_tripdata_${YEAR}-${MONTH}.parquet
+  done
+done
+
+echo "¡Descarga completada!"
